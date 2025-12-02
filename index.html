@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System - DOM Manipulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Student Registration System</h1>
+        <p>Register, edit, and delete student records with persistent data storage.</p>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Register New Student</h2>
+            <form id="registration-form">
+                <div class="input-group">
+                    <label for="student-name">Student Name</label>
+                    <input type="text" id="student-name" placeholder="E.g., John Doe" required>
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="input-group">
+                    <label for="student-id">Student ID</label>
+                    <input type="text" id="student-id" placeholder="E.g., 1001" required>
+                    <span class="error-message" id="id-error"></span>
+                </div>
+                <div class="input-group">
+                    <label for="student-email">Email ID</label>
+                    <input type="email" id="student-email" placeholder="E.g., name@example.com" required>
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="input-group">
+                    <label for="student-contact">Contact Number</label>
+                    <input type="tel" id="student-contact" placeholder="Min. 10 digits" required>
+                    <span class="error-message" id="contact-error"></span>
+                </div>
+                
+               
+
+                <button type="submit" id="submit-btn">Register Student</button>
+            </form>
+        </section>
+
+        <section class="display-section">
+            <h2>Registered Students</h2>
+            <div id="student-table-container" class="table-container">
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Email ID</th>
+                            <th>Contact No.</th>
+                            
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-list">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
