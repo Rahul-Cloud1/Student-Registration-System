@@ -19,7 +19,7 @@ A simple web-based student registration system built with HTML, CSS, and JavaScr
 
 ## How to Run
 
-1. Clone the repository.
+1. Clone the repository: `git clone https://github.com/Rahul-Cloud1/Student-Registration-System.git`
 2. Open `index.html` in a web browser.
 3. Alternatively, run a local server: `python -m http.server` and navigate to `http://localhost:8000`.
 
@@ -45,5 +45,5 @@ A simple web-based student registration system built with HTML, CSS, and JavaScr
 
 ## GitHub Repository
 
-[Link to GitHub Repository](https://github.com/yourusername/student-registration-system)</content>
+[Link to GitHub Repository](https://github.com/Rahul-Cloud1/Student-Registration-System)</content>
 <parameter name="filePath">c:\Users\admin\Desktop\College\Intershala\Assignment\README.md
