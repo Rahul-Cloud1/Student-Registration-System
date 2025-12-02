@@ -1,4 +1,18 @@
-/* Task 5: Basic Reset and Typography */
+/* CSS Custom Properties (Variables) for consistent theming */
+:root {
+    --primary-color: #2193b0;
+    --secondary-color: #6dd5ed;
+    --accent-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-bg: #f4f7f6;
+    --white: #fff;
+    --text-color: #333;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+/* Global reset and base styles */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,210 +20,321 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Body styles with gradient background */
 body {
-    background-color: #f4f7f6;
-    color: #333;
+    background: linear-gradient(135deg, var(--light-bg) 0%, #e0f7fa 100%);
+    color: var(--text-color);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* Header Styling (Task 2) */
+/* Header styles */
 .header {
-    background: linear-gradient(to right, #6dd5ed, #2193b0); /* Color for visual appeal */
-    color: white;
-    padding: 20px 0;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    color: var(--white);
+    padding: 30px 0;
     text-align: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px var(--shadow);
 }
 
 .header h1 {
-    margin-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-/* Main Container Layout */
+.header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Main container layout */
 .container {
     max-width: 1200px;
-    margin: 20px auto;
+    margin: 30px auto;
     padding: 0 20px;
-    display: flex; /* Default to side-by-side for desktop */
-    gap: 20px;
+    display: flex;
+    gap: 30px;
+    position: relative;
 }
 
-/* Form Section Styling (Task 3) */
+/* Form section styles */
 .form-section {
     flex: 1;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    min-width: 300px; /* Ensure visibility on smaller desktop screens */
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow);
+    min-width: 350px;
 }
 
 .form-section h2 {
-    margin-bottom: 20px;
-    color: #2193b0;
-    border-bottom: 2px solid #6dd5ed;
-    padding-bottom: 10px;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 15px;
+    font-size: 1.8em;
+    font-weight: 600;
 }
 
+/* Shake animation class */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Input group styles */
 .input-group {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    position: relative;
 }
 
 .input-group label {
     display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    transition: var(--transition);
 }
 
 .input-group input[type="text"],
 .input-group input[type="email"],
 .input-group input[type="tel"] {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius);
     font-size: 1em;
+    background: var(--white);
+    transition: var(--transition);
 }
 
 .input-group input:focus {
-    border-color: #2193b0;
+    border-color: var(--primary-color);
     outline: none;
-    box-shadow: 0 0 5px rgba(33, 147, 176, 0.5);
+    box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
 }
 
+.input-group input:invalid {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Duplicate shake class - can be removed */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Error message styles */
 .error-message {
-    color: red;
-    font-size: 0.8em;
+    color: #666;
+    font-size: 0.85em;
     display: block;
-    margin-top: 5px;
+    margin-top: 8px;
+    animation: shake 0.5s ease-in-out;
 }
 
+/* Shake animation keyframes */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Submit button styles */
 #submit-btn {
     width: 100%;
-    padding: 12px;
-    background-color: #2193b0;
-    color: white;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     font-size: 1.1em;
-    margin-top: 10px;
-    transition: background-color 0.3s ease;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: var(--transition);
 }
 
 #submit-btn:hover {
-    background-color: #1a738c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 147, 176, 0.3);
 }
 
-/* Display Section Styling (Task 4) */
+/* Display section styles */
 .display-section {
     flex: 2;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow);
 }
 
 .display-section h2 {
-    margin-bottom: 20px;
-    color: #2193b0;
-    border-bottom: 2px solid #6dd5ed;
-    padding-bottom: 10px;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 15px;
+    font-size: 1.8em;
+    font-weight: 600;
 }
 
-/* Table container for dynamic scrollbar (Task 6) */
+/* Table container styles */
 .table-container {
-    overflow-x: auto; /* Always allow horizontal scroll for table overflow */
+    overflow-x: auto;
+    border-radius: var(--border-radius);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
 }
 
-/* Class to be added by JavaScript for vertical scrollbar (Task 6) */
+/* Vertical scroll class for table */
 .vertical-scroll {
-    max-height: 400px; /* Set a maximum height */
-    overflow-y: auto; /* Enable vertical scrollbar */
+    max-height: 400px;
+    overflow-y: auto;
 }
 
+/* Student table styles */
 #student-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 600px; /* Ensure table is wide enough for all columns */
+    min-width: 600px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
 }
 
+/* Table header styles */
 #student-table thead th {
-    background-color: #2193b0;
-    color: white;
-    padding: 10px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 15px 20px;
     text-align: left;
+    font-weight: 600;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
+/* Table body row styles */
 #student-table tbody tr {
-    border-bottom: 1px solid #eee;
-    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+    transition: var(--transition);
 }
 
+/* Alternating row colors */
+#student-table tbody tr:nth-child(even) {
+    background: rgba(109, 213, 237, 0.05);
+}
+
+/* Row hover effect */
 #student-table tbody tr:hover {
-    background-color: #f0faff;
+    background-color: rgba(109, 213, 237, 0.1);
 }
 
+/* Table cell styles */
 #student-table td {
-    padding: 10px;
+    padding: 15px 20px;
     vertical-align: middle;
+    font-size: 0.95em;
 }
 
-/* Action Buttons */
+/* Action button base styles */
 .action-btn {
-    padding: 6px 10px;
-    margin-right: 5px;
+    padding: 8px 15px;
+    margin-right: 8px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 0.9em;
-    transition: opacity 0.3s ease;
+    font-weight: 500;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
+/* Action button hover effect */
 .action-btn:hover {
-    opacity: 0.8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* Edit button styles */
 .edit-btn {
-    background-color: #ffc107; /* Yellow */
-    color: #333;
+    background: linear-gradient(135deg, var(--accent-color), #ff8c00);
+    color: var(--text-color);
 }
 
+.edit-btn:hover {
+    background: linear-gradient(135deg, #ff8c00, var(--accent-color));
+}
+
+/* Delete button styles */
 .delete-btn {
-    background-color: #dc3545; /* Red */
-    color: white;
+    background: linear-gradient(135deg, var(--danger-color), #ff6b6b);
+    color: var(--white);
 }
 
-/* --- Task 5: Responsiveness (Mobile, Tablet, Desktop) --- */
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ff6b6b, var(--danger-color));
+}
 
-/* Tablet (641px - 1024px) */
+/* Tablet media query */
 @media (min-width: 641px) and (max-width: 1024px) {
     .container {
-        flex-direction: column; /* Stack form and table vertically */
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-section, .display-section {
+        padding: 25px;
+    }
+
+    .header h1 {
+        font-size: 2em;
     }
 }
 
-/* Mobile (<= 640px) */
+/* Mobile media query */
 @media (max-width: 640px) {
     .container {
-        flex-direction: column; /* Stack form and table vertically */
-        margin: 10px auto;
-        padding: 0 10px;
-    }
-    
-    .form-section, .display-section {
-        padding: 15px;
+        flex-direction: column;
+        margin: 15px auto;
+        padding: 0 15px;
+        gap: 20px;
     }
 
-    /* Reduce padding and font size for small screens */
+    .form-section, .display-section {
+        padding: 20px;
+    }
+
+    .header {
+        padding: 20px 0;
+    }
+
+    .header h1 {
+        font-size: 1.8em;
+    }
+
     #student-table thead th, #student-table td {
-        padding: 8px;
-        font-size: 0.8em;
+        padding: 10px;
+        font-size: 0.85em;
     }
 
     .action-btn {
-        padding: 4px 6px;
-        margin-right: 3px;
-        font-size: 0.7em;
+        padding: 6px 12px;
+        margin-right: 5px;
+        font-size: 0.8em;
+    }
+
+    .input-group input[type="text"],
+    .input-group input[type="email"],
+    .input-group input[type="tel"] {
+        padding: 12px 15px;
+    }
+
+    #submit-btn {
+        padding: 12px;
+        font-size: 1em;
     }
 }
